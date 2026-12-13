@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>手机视角预览 · 武鑫光作品集</title>
+    <style>
+      :root {
+        --ink: #14180f;
+        --lime: #d9ff65;
+        --line: rgba(20, 24, 15, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Manrope', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(900px 600px at 15% 0%, #eef6e2 0%, transparent 60%),
+          radial-gradient(700px 500px at 90% 20%, #e7f1f7 0%, transparent 55%),
+          #f6f7f5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 34px 20px 60px;
+        gap: 22px;
+      }
+
+      .head {
+        width: 100%;
+        max-width: 1180px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .head h1 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .head p {
+        margin: 6px 0 0;
+        font-size: 12.5px;
+        opacity: 0.55;
+        letter-spacing: 0.02em;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .toolbar button,
+      .toolbar a {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--ink);
+        font: inherit;
+        font-size: 12.5px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .toolbar button:hover,
+      .toolbar a:hover {
+        transform: translateY(-1px);
+      }
+
+      .toolbar button.is-active {
+        background: var(--lime);
+        border-color: var(--lime);
+      }
+
+      .stage {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 26px;
+        width: 100%;
+        max-width: 1180px;
+      }
+
+      .phone {
+        position: relative;
+        padding: 12px;
+        border-radius: 46px;
+        background: linear-gradient(160deg, #ffffff, #eceee9);
+        box-shadow:
+          0 40px 80px rgba(20, 26, 21, 0.18),
+          0 2px 0 #fff inset,
+          0 0 0 1px rgba(20, 26, 21, 0.08);
+        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* 顶部不再画刘海，避免挡住页面自己的头部 */
+
+      .screen {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 36px;
+        background: #fff;
+        display: block;
+        overflow: hidden;
+      }
+
+      .meta {
+        width: 250px;
+        font-size: 12.5px;
+        line-height: 1.9;
+        color: rgba(20, 24, 15, 0.62);
+        padding-top: 18px;
+      }
+
+      .meta b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .meta .tip {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(217, 255, 101, 0.35);
+        color: #33400f;
+        line-height: 1.75;
+      }
+
+      @media (max-width: 900px) {
+        .stage {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .meta {
+          width: 100%;
+          max-width: 420px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="head">
+      <div>
+        <h1>手机视角预览 · 武鑫光作品集</h1>
+        <p>下面这台「手机」里就是真实页面，可以上下滚动、点菜单、点卡片</p>
+      </div>
+      <div class="toolbar">
+        <button data-size="375x667">iPhone SE</button>
+        <button data-size="390x844" class="is-active">iPhone 13</button>
+        <button data-size="430x932">iPhone 15 Pro Max</button>
+        <a href="/" target="_blank" rel="noreferrer">在电脑版打开 ↗</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="phone" id="phone" style="width: 414px; height: 868px">
+        <iframe class="screen" id="frame" src="/" title="手机视图"></iframe>
+      </div>
+
+      <div class="meta">
+        <div>当前尺寸：<b id="size-label">390 × 844</b></div>
+        <div>手势：<b>手指在框里滑动</b></div>
+        <div>菜单：点右上角 <b>☰</b></div>
+        <div class="tip">
+          如果页面滚不动，先点一下手机屏幕再滚。<br />
+          想看真机效果，手机连同一个 Wi-Fi 打开：<br />
+          <b>http://192.168.50.192:5175/</b>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const phone = document.getElementById('phone')
+      const frame = document.getElementById('frame')
+      const label = document.getElementById('size-label')
+      const buttons = [...document.querySelectorAll('.toolbar button')]
+
+      function apply(size, fromClick) {
+        const [w, h] = size.split('x').map(Number)
+        phone.style.width = w + 24 + 'px'
+        phone.style.height = h + 24 + 'px'
+        label.textContent = w + ' × ' + h
+        if (fromClick) {
+          frame.src = '/?v=' + Date.now()
+        }
+        buttons.forEach((b) => b.classList.toggle('is-active', b.dataset.size === size))
+      }
+
+      buttons.forEach((b) => {
+        b.addEventListener('click', () => apply(b.dataset.size, true))
+      })
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth < 900) {
+          phone.style.width = 'min(88vw, 414px)'
+          phone.style.height = 'calc(min(88vw, 414px) * 2.16)'
+        } else {
+          apply(buttons.find((b) => b.classList.contains('is-active')).dataset.size, false)
+        }
+      })
+    </script>
+  </body>
+</html>
